@@ -33,7 +33,7 @@ export default function ProjectList({ userId }) {
   };
 
   const gridClasses = 'grid grid-cols-1 md:grid-cols-2 gap-6';
-  const itemClasses = 'p-6 shadow-card rounded-lg bg-surface border border-white/10 hover:shadow;)lg transition-shadow';
+  const itemClasses = 'p-6 shadow-card rounded-lg bg-surface border border-white/10 hover:shadow-lg transition-shadow';
   const linkClasses = 'text-lg font-semibold text-accent hover:text-primary';
   const createButtonClasses = 'bg-accent text-surface px-6 py-3 rounded-lg mb-8 hover:opacity-90';
 
@@ -45,11 +45,10 @@ export default function ProjectList({ userId }) {
       <ul className={gridClasses}>
         {projects.map(proj => (
           <li key={proj.projectId} className={itemClasses}>
-            <Link href={`/projects/${proj.projectId}`}>{proj.ideaName}</Link>
+            <Link href={`/projects/${proj.projectId}`} className={linkClasses}>{proj.ideaName}</Link>
           </li>
         ))}
       </ul>
     </div>
   );
 }
-  

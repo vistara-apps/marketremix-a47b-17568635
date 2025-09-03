@@ -3,22 +3,56 @@
 @tailwind utilities;
 
 :root {
+  /* Design system tokens */
   --bg: hsl(210 40% 96%);
   --accent: hsl(220 80% 50%);
   --primary: hsl(220 4% 28%);
   --surface: hsl(0 0% 100%);
+  
+  /* Radius */
   --radius-lg: 16px;
   --radius-md: 10px;
   --radius-sm: 6px;
+  
+  /* Shadows */
   --shadow-card: 0 8px 24px hsla(220, 30%, 10%, 0.12);
+  
+  /* Spacing */
   --spacing-lg: 20px;
   --spacing-md: 12px;
   --spacing-sm: 8px;
+  
+  /* Motion */
+  --easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 250ms;
+  --duration-fast: 150ms;
 }
 
-body {
-  background-color: var(--bg);
-  color: var(--primary);
-  font-family: system-ui, sans-serif;
-}
+@layer base {
+  body {
+    @apply text-primary bg-bg;
+  }
   
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer components {
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@layer utilities {
+  .transition-base {
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--easing);
+  }
+  
+  .transition-fast {
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing);
+  }
+}
+

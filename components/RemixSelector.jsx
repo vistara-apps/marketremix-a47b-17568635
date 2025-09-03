@@ -36,12 +36,12 @@ export default function RemixSelector({ projectId, onUpdate, variant = 'pricing'
     setSelected(newComponents);
     try {
       await fetch('/api/projects', {
-        method:'PATCH',
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ projectId, updates: { businessModelComponents: newComponents } }),
       });
       onUpdate({ businessModelComponents: newComponents });
-    } catch (error) => {
+    } catch (err) {
       console.error(err);
     }
   };
@@ -74,4 +74,3 @@ export default function RemixSelector({ projectId, onUpdate, variant = 'pricing'
     </div>
   );
 }
-  
