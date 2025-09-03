@@ -1,42 +1,56 @@
+/** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    './app/**/*.{js,jsx}',
-    './components/**/*.{js,jsx}',
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       colors: {
-        bg: 'hsl(210 40% 96%)',
-        accent: 'hsl(220 80% 50%)',
-        primary: 'hsl(220 4% 28%)',
-        surface: 'hsl(0 0% 100%)',
+        bg: 'var(--bg)',
+        accent: 'var(--accent)',
+        primary: 'var(--primary)',
+        surface: 'var(--surface)',
       },
       borderRadius: {
-        lg: '16px',
-        md: '10px',
-        sm: '6px',
+        lg: 'var(--radius-lg)',
+        md: 'var(--radius-md)',
+        sm: 'var(--radius-sm)',
       },
       boxShadow: {
-        card: '0 8px 24px hsla(220, 30%, 10%, 0.12)',
+        card: 'var(--shadow-card)',
       },
       spacing: {
-        lg: '20px',
-        md: '12px',
-        sm: '8px',
+        lg: 'var(--spacing-lg)',
+        md: 'var(--spacing-md)',
+        sm: 'var(--spacing-sm)',
       },
-      fontSize: {
-        display: ['2.25rem', { fontWeight: '700' }],
-        body: ['1rem', { lineHeight: '1.75' }],
+      transitionTimingFunction: {
+        'app-easing': 'var(--easing)',
       },
-      container: {
-        center: true,
-        padding: '1.5rem',
-        screens: {
-          '2xl': '1792px',
+      transitionDuration: {
+        base: 'var(--duration-base)',
+        fast: 'var(--duration-fast)',
+      },
+      typography: {
+        DEFAULT: {
+          css: {
+            color: 'var(--primary)',
+            a: {
+              color: 'var(--accent)',
+              '&:hover': {
+                color: 'var(--primary)',
+              },
+            },
+          },
         },
       },
     },
   },
-  plugins: [],
-};
-  
+  plugins: [
+    require('@tailwindcss/typography'),
+    require('@tailwindcss/forms'),
+  ],
+}
+

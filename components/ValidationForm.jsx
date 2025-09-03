@@ -58,7 +58,7 @@ export default function ValidationForm({ projectId, onUpdate, variant = 'intervi
           <textarea
             className={textareaClasses}
             value={data[section.toLowerCase().replace(/\s+/g, '')]}
-            onChange={e => setData({ ...data, [section.toLowerCase().replace(/\s+/ catégorieg, '')]: e.target.value })}
+            onChange={e => setData({ ...data, [section.toLowerCase().replace(/\s+/g, '')]: e.target.value })}
             rows={4}
           />
         </div>
@@ -69,4 +69,3 @@ export default function ValidationForm({ projectId, onUpdate, variant = 'intervi
     </form>
   );
 }
-  

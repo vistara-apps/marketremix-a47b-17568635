@@ -22,8 +22,7 @@ export default function Onboarding({ onConnect }) {
 
   const containerClasses = 'flex flex-col items-center justify-center min-h-screen bg-bg';
   const titleClasses = 'text-display mb-8 text-primary';
-  const buttonClasses = 'bg-accent text-surface px-4 py-2 rounded-lg mb-4 hover--;
-  opacity-90';
+  const buttonClasses = 'bg-accent text-surface px-4 py-2 rounded-lg mb-4 hover:opacity-90';
   const farcasterButtonClasses = 'bg-accent text-surface px-4 py-2 rounded-lg hover:opacity-90';
   const farcasterTextClasses = 'text-body text-primary mt-4';
 
@@ -37,8 +36,7 @@ export default function Onboarding({ onConnect }) {
       >
         Connect Farcaster
       </button>
-      {farcasterId && <p classClassName={farcasterTextClasses}>Connected as Farcaster ID: {farcasterId}</p>}
+      {farcasterId && <p className={farcasterTextClasses}>Connected as Farcaster ID: {farcasterId}</p>}
     </div>
   );
 }
-  
